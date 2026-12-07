@@ -1,4 +1,5 @@
 
+
 """
 LOCAR-X — Banco de dados SQLite.
 """
@@ -180,6 +181,20 @@ def atualizar_veiculo(
         status,
         id_veiculo
     ))
+
+    conexao.commit()
+    conexao.close()
+
+
+def excluir_veiculo(id_veiculo):
+    """Exclui um veículo pelo ID."""
+    conexao = obter_conexao()
+    cursor = conexao.cursor()
+
+    cursor.execute(
+        "DELETE FROM veiculos WHERE id = ?",
+        (id_veiculo,)
+    )
 
     conexao.commit()
     conexao.close()
