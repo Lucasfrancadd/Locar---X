@@ -157,7 +157,7 @@ def atualizar_veiculo(
     valor_diaria,
     status
 ):
-    """Atualiza os dados de um veículo existente."""
+    
     conexao = obter_conexao()
     cursor = conexao.cursor()
 
@@ -187,7 +187,7 @@ def atualizar_veiculo(
 
 
 def excluir_veiculo(id_veiculo):
-    """Exclui um veículo pelo ID."""
+    
     conexao = obter_conexao()
     cursor = conexao.cursor()
 
