@@ -1,7 +1,9 @@
 
 
+
 """
 LOCAR-X — Sistema interno de gestão de veículos.
+Autenticação de um único usuário administrador.
 """
 
 import os
@@ -12,7 +14,7 @@ import database as db
 
 
 def obter_configuracao(nome):
-    
+    """Lê primeiro de st.secrets e depois das variáveis de ambiente."""
     try:
         valor = st.secrets.get(nome)
         if valor:
@@ -49,7 +51,7 @@ def tela_login():
 
         st.title("Acesso ao LOCAR-X")
         st.caption(
-            
+            "Entre com a conta do administrador para gerenciar a frota."
         )
 
         with st.form("form_login"):
@@ -95,7 +97,7 @@ if not st.session_state["autenticado"]:
     st.stop()
 
 
-
+# MENU LATERAL
 with st.sidebar:
     if os.path.exists("image.png"):
         st.image("image.png", use_container_width=True)
@@ -116,7 +118,7 @@ with st.sidebar:
         st.rerun()
 
 
-
+# CADASTRO DE VEÍCULOS
 if menu == "Cadastrar veículo":
 
     st.title("Cadastrar novo veículo")
@@ -196,7 +198,7 @@ if menu == "Cadastrar veículo":
             )
 
 
-
+# CONSULTA, EDIÇÃO E EXCLUSÃO DE VEÍCULOS
 elif menu == "Consultar veículos":
 
     st.title("Veículos cadastrados")
