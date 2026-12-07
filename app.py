@@ -1,4 +1,5 @@
 
+
 """
 LOCAR-X — Sistema interno de gestão de veículos.
 Autenticação de um único usuário administrador.
@@ -196,11 +197,13 @@ if menu == "Cadastrar veículo":
             )
 
 
-# CONSULTA E EDIÇÃO DE VEÍCULOS
+# CONSULTA, EDIÇÃO E EXCLUSÃO DE VEÍCULOS
 elif menu == "Consultar veículos":
 
     st.title("Veículos cadastrados")
-    st.write("Pesquise, consulte e edite os veículos registrados na frota.")
+    st.write(
+        "Pesquise, consulte, edite e exclua os veículos registrados na frota."
+    )
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -256,9 +259,6 @@ elif menu == "Consultar veículos":
 
         st.divider()
 
-        st.subheader("Editar veículo")
-        st.write("Selecione um veículo para alterar seus dados.")
-
         opcoes = {
             veiculo[0]: (
                 f"{veiculo[4]} - {veiculo[1]} {veiculo[2]}"
@@ -267,7 +267,7 @@ elif menu == "Consultar veículos":
         }
 
         id_selecionado = st.selectbox(
-            "Veículo que deseja editar",
+            "Selecione um veículo para editar ou excluir",
             options=list(opcoes.keys()),
             format_func=lambda id: opcoes[id],
             key="veiculo_selecionado"
@@ -276,6 +276,8 @@ elif menu == "Consultar veículos":
         veiculo = db.obter_veiculo(id_selecionado)
 
         if veiculo:
+
+            st.subheader("Editar veículo")
 
             with st.form("form_editar_veiculo"):
 
@@ -398,6 +400,31 @@ elif menu == "Consultar veículos":
                     )
 
                     st.rerun()
+
+            st.divider()
+            st.subheader("Excluir veículo")
+
+            st.warning(
+                f"Você está prestes a excluir: "
+                f"{veiculo[1]} {veiculo[2]} - Placa: {veiculo[4]}"
+            )
+
+            confirmar_exclusao = st.checkbox(
+                "Confirmo que desejo excluir este veículo.",
+                key=f"confirmar_exclusao_{id_selecionado}"
+            )
+
+            if st.button(
+                "Excluir veículo",
+                type="primary",
+                disabled=not confirmar_exclusao,
+                key=f"botao_excluir_{id_selecionado}"
+            ):
+                db.excluir_veiculo(id_selecionado)
+
+                st.success("Veículo excluído com sucesso!")
+
+                st.rerun()
 
     else:
         st.info(
